@@ -170,3 +170,17 @@ effort and support data-driven loan decisions.
     st.caption("The notebook numbers on the comparison tab come from a random row split, so the same "
                "customer's months can appear in both training and validation. Splitting by customer, "
                "as done here, gives a slightly lower and more realistic score.")
+
+    st.markdown("#### Credits")
+    st.markdown("""
+- **Team Employed Gals:** Radha Bhaskarwar, Ava Fox, Jasmin Porto, Sophia Miga, Madeleine Mathews, Alexandra Zannerio
+- **Streamlit app:** Jasmin Porto
+- **Course:** CIS 412, Arizona State University
+- **Data:** [Credit Score Classification](https://www.kaggle.com/datasets/parisrohan/credit-score-classification) dataset (`train.csv` / `test.csv`) by [Rohan Paris](https://www.kaggle.com/parisrohan) on Kaggle
+- **Built with:** [Streamlit](https://streamlit.io), [XGBoost](https://xgboost.readthedocs.io), [scikit-learn](https://scikit-learn.org), [pandas](https://pandas.pydata.org)
+""")
+
+st.divider()
+st.caption("Team Employed Gals · Streamlit app by Jasmin Porto · "
+           "Data: Credit Score Classification by Rohan Paris (Kaggle) · "
+           "See the About tab for the full credits.")
