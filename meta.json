@@ -1,0 +1,165 @@
+{
+  "labels": [
+    "Poor",
+    "Standard",
+    "Good"
+  ],
+  "num": {
+    "Age": {
+      "min": 14.0,
+      "max": 100.0,
+      "median": 33.0,
+      "is_int": true
+    },
+    "Annual_Income": {
+      "min": 7005.93,
+      "max": 179987.28,
+      "median": 36999.705,
+      "is_int": false
+    },
+    "Monthly_Inhand_Salary": {
+      "min": 303.6454166666666,
+      "max": 15204.633333333331,
+      "median": 3096.3783333333336,
+      "is_int": false
+    },
+    "Num_Bank_Accounts": {
+      "min": 0.0,
+      "max": 18.0,
+      "median": 5.0,
+      "is_int": true
+    },
+    "Num_Credit_Card": {
+      "min": 0.0,
+      "max": 15.0,
+      "median": 5.0,
+      "is_int": true
+    },
+    "Interest_Rate": {
+      "min": 1.0,
+      "max": 34.0,
+      "median": 13.0,
+      "is_int": true
+    },
+    "Num_of_Loan": {
+      "min": 0.0,
+      "max": 9.0,
+      "median": 3.0,
+      "is_int": true
+    },
+    "Delay_from_due_date": {
+      "min": -5.0,
+      "max": 67.0,
+      "median": 18.0,
+      "is_int": true
+    },
+    "Num_of_Delayed_Payment": {
+      "min": 0.0,
+      "max": 28.0,
+      "median": 14.0,
+      "is_int": true
+    },
+    "Changed_Credit_Limit": {
+      "min": -6.49,
+      "max": 36.97,
+      "median": 9.4,
+      "is_int": false
+    },
+    "Num_Credit_Inquiries": {
+      "min": 0.0,
+      "max": 29.0,
+      "median": 5.0,
+      "is_int": true
+    },
+    "Outstanding_Debt": {
+      "min": 0.23,
+      "max": 4998.07,
+      "median": 1166.155,
+      "is_int": false
+    },
+    "Credit_Utilization_Ratio": {
+      "min": 20.0,
+      "max": 50.00000000000001,
+      "median": 32.30578367171092,
+      "is_int": false
+    },
+    "Credit_History_Age": {
+      "min": 1.0,
+      "max": 404.0,
+      "median": 219.0,
+      "is_int": true
+    },
+    "Total_EMI_per_month": {
+      "min": 0.0,
+      "max": 4991.0,
+      "median": 66.54092877451282,
+      "is_int": false
+    },
+    "Amount_invested_monthly": {
+      "min": 0.0,
+      "max": 1977.326102249349,
+      "median": 128.975431073395,
+      "is_int": false
+    },
+    "Monthly_Balance": {
+      "min": 0.0077596647753352,
+      "max": 1602.0405189622518,
+      "median": 337.0888455318958,
+      "is_int": false
+    }
+  },
+  "cat": {
+    "Occupation": {
+      "options": [
+        "Accountant",
+        "Architect",
+        "Developer",
+        "Doctor",
+        "Engineer",
+        "Entrepreneur",
+        "Journalist",
+        "Lawyer",
+        "Manager",
+        "Mechanic",
+        "Media_Manager",
+        "Musician",
+        "Scientist",
+        "Teacher",
+        "Writer"
+      ],
+      "default": "Lawyer"
+    },
+    "Credit_Mix": {
+      "options": [
+        "Bad",
+        "Good",
+        "Standard"
+      ],
+      "default": "Standard"
+    },
+    "Payment_of_Min_Amount": {
+      "options": [
+        "NM",
+        "No",
+        "Yes"
+      ],
+      "default": "Yes"
+    },
+    "Payment_Behaviour": {
+      "options": [
+        "High_spent_Large_value_payments",
+        "High_spent_Medium_value_payments",
+        "High_spent_Small_value_payments",
+        "Low_spent_Large_value_payments",
+        "Low_spent_Medium_value_payments",
+        "Low_spent_Small_value_payments"
+      ],
+      "default": "Low_spent_Small_value_payments"
+    }
+  },
+  "validation": {
+    "accuracy": 0.7101,
+    "poor_recall": 0.6919315403422983,
+    "poor_to_good_rate": 0.06514146000698567
+  }
+}
