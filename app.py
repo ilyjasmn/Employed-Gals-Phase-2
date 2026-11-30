@@ -47,17 +47,84 @@ tab_predict, tab_compare, tab_features, tab_about = st.tabs(
 
 
 # ---------------------------------------------------------------- Predict
-def number_input(col, label=None):
+# Plain-English labels (no underscores) and short help text for every field
+FRIENDLY = {
+    "Age": "Age (years)",
+    "Occupation": "Occupation",
+    "Annual_Income": "Annual income ($)",
+    "Monthly_Inhand_Salary": "Monthly take-home salary ($)",
+    "Monthly_Balance": "Money left at end of month ($)",
+    "Amount_invested_monthly": "Amount invested per month ($)",
+    "Credit_Mix": "Credit mix",
+    "Outstanding_Debt": "Outstanding debt ($)",
+    "Interest_Rate": "Interest rate (%)",
+    "Credit_Utilization_Ratio": "Credit utilization (%)",
+    "Credit_History_Age": "Credit history length (months)",
+    "Total_EMI_per_month": "Monthly loan payments ($)",
+    "Num_Bank_Accounts": "Number of bank accounts",
+    "Num_Credit_Card": "Number of credit cards",
+    "Num_of_Loan": "Number of loans",
+    "Num_Credit_Inquiries": "Number of credit inquiries",
+    "Delay_from_due_date": "Average days late on payments",
+    "Num_of_Delayed_Payment": "Number of late payments",
+    "Changed_Credit_Limit": "Change in credit limit (%)",
+    "Payment_of_Min_Amount": "Pays only the minimum amount?",
+    "Payment_Behaviour": "Spending and payment habits",
+}
+HELP = {
+    "Monthly_Balance": "Money left in the account after the month's spending.",
+    "Credit_Mix": "How good the customer's mix of credit types is (cards, loans, etc.).",
+    "Outstanding_Debt": "Total debt the customer still owes. Enter 0 if none.",
+    "Credit_Utilization_Ratio": "Share of the available credit the customer is using.",
+    "Total_EMI_per_month": "Total monthly loan installments (EMI).",
+    "Num_Credit_Inquiries": "How many times a lender has checked the customer's credit.",
+    "Delay_from_due_date": "Average number of days payments are made after the due date. Negative means early.",
+    "Num_of_Delayed_Payment": "How many payments were made late.",
+    "Changed_Credit_Limit": "Percent change in the credit limit. Negative means it was lowered.",
+    "Payment_of_Min_Amount": "Whether the customer usually pays only the minimum amount due.",
+    "Payment_Behaviour": "How much the customer spends and how large their payments are.",
+}
+# Fields that can legitimately be 0 (the data's smallest value isn't a real floor)
+ZERO_OK = {"Annual_Income", "Monthly_Inhand_Salary", "Outstanding_Debt", "Interest_Rate",
+           "Credit_Utilization_Ratio", "Credit_History_Age", "Total_EMI_per_month",
+           "Amount_invested_monthly"}
+
+
+def pretty(text):
+    return str(text).replace("_", " ")
+
+
+def option_label(col, opt):
+    """Readable text for dropdown choices."""
+    if col == "Payment_of_Min_Amount":
+        return {"NM": "Not mentioned"}.get(opt, opt)
+    if col == "Payment_Behaviour":
+        parts = opt.split("_")  # e.g. High_spent_Small_value_payments
+        if len(parts) == 5:
+            return f"{parts[0]} spending, {parts[2].lower()} payments"
+    return pretty(opt)
+
+
+def number_input(col):
     m = meta["num"][col]
-    label = label or col.replace("_", " ")
+    lo, hi = m["min"], m["max"]
+    if col in ZERO_OK:
+        lo = 0.0
+    if col == "Monthly_Balance":
+        lo = -1000.0           # balance can be negative
+    if col == "Credit_Utilization_Ratio":
+        hi = 100.0
+    label, help_ = FRIENDLY[col], HELP.get(col)
     if m["is_int"]:
-        return st.number_input(label, int(m["min"]), int(m["max"]), int(round(m["median"])), step=1)
-    return st.number_input(label, float(m["min"]), float(m["max"]), float(round(m["median"], 2)))
+        return st.number_input(label, int(lo), int(hi), int(round(m["median"])), step=1, help=help_)
+    return st.number_input(label, float(lo), float(hi), float(round(m["median"], 2)),
+                           step=1.0, help=help_)
 
 
 def select(col):
     opts = meta["cat"][col]["options"]
-    return st.selectbox(col.replace("_", " "), opts, index=opts.index(meta["cat"][col]["default"]))
+    return st.selectbox(FRIENDLY[col], opts, index=opts.index(meta["cat"][col]["default"]),
+                        format_func=lambda o: option_label(col, o), help=HELP.get(col))
 
 
 with tab_predict:
@@ -66,7 +133,7 @@ with tab_predict:
         c1, c2, c3 = st.columns(3)
         row = {}
         with c1:
-            st.markdown("**Profile & income**")
+            st.markdown("**About the customer**")
             row["Age"] = number_input("Age")
             row["Occupation"] = select("Occupation")
             row["Annual_Income"] = number_input("Annual_Income")
@@ -74,20 +141,20 @@ with tab_predict:
             row["Monthly_Balance"] = number_input("Monthly_Balance")
             row["Amount_invested_monthly"] = number_input("Amount_invested_monthly")
         with c2:
-            st.markdown("**Credit & debt**")
+            st.markdown("**Credit and debt**")
             row["Credit_Mix"] = select("Credit_Mix")
             row["Outstanding_Debt"] = number_input("Outstanding_Debt")
-            row["Interest_Rate"] = number_input("Interest_Rate", "Interest rate (%)")
+            row["Interest_Rate"] = number_input("Interest_Rate")
             row["Credit_Utilization_Ratio"] = number_input("Credit_Utilization_Ratio")
-            row["Credit_History_Age"] = number_input("Credit_History_Age", "Credit history (months)")
+            row["Credit_History_Age"] = number_input("Credit_History_Age")
             row["Total_EMI_per_month"] = number_input("Total_EMI_per_month")
         with c3:
-            st.markdown("**Accounts & payment behavior**")
+            st.markdown("**Accounts and payment habits**")
             row["Num_Bank_Accounts"] = number_input("Num_Bank_Accounts")
             row["Num_Credit_Card"] = number_input("Num_Credit_Card")
             row["Num_of_Loan"] = number_input("Num_of_Loan")
             row["Num_Credit_Inquiries"] = number_input("Num_Credit_Inquiries")
-            row["Delay_from_due_date"] = number_input("Delay_from_due_date", "Days delayed from due date")
+            row["Delay_from_due_date"] = number_input("Delay_from_due_date")
             row["Num_of_Delayed_Payment"] = number_input("Num_of_Delayed_Payment")
             row["Changed_Credit_Limit"] = number_input("Changed_Credit_Limit")
             row["Payment_of_Min_Amount"] = select("Payment_of_Min_Amount")
@@ -140,6 +207,7 @@ with tab_features:
         kind, rest = n.split("__", 1)
         base = next((c for c in CAT_COLS if rest.startswith(c)), rest) if kind == "cat" else rest
         grouped[base] = grouped.get(base, 0) + v
+    grouped = {k.replace("_", " "): v for k, v in grouped.items()}
     top = pd.Series(grouped).sort_values(ascending=False).head(10)
     st.bar_chart(top.sort_values())
     st.caption("XGBoost feature importance. One-hot columns (e.g. Credit Mix Good / Standard / Bad) "
