@@ -43,7 +43,7 @@ st.caption("Predicts a customer's credit score bracket (Poor / Standard / Good) 
            "from their monthly financial snapshot using XGBoost.")
 
 tab_predict, tab_compare, tab_features, tab_about = st.tabs(
-    ["🔮 Predict", "📊 Model Comparison", "⭐ What Matters Most", "ℹ️ About"])
+    ["Predict", "Model Comparison", "What Matters Most", "About"])
 
 
 # ---------------------------------------------------------------- Predict
